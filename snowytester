@@ -3,6 +3,15 @@ if not getgenv then
     getgenv = function() return _G end
 end
 
+-- STARTUP PING - proves the script is loading
+pcall(function()
+    game:GetService("StarterGui"):SetCore("SendNotification", {
+        Title = "Snowy Hub",
+        Text = "Loading... (If you see this it's working!)",
+        Duration = 10
+    })
+end)
+
 local _hubSuccess, _hubError = xpcall(function()
 
 -- [METATABLE HOOK] AGGRESSIVE DAMAGE BLOCKER
